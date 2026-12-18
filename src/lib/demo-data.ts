@@ -1,0 +1,2 @@
+export const DEMO_OFERTA =
+  "Buscamos Desarrollador Frontend Junior para unirse a nuestro equipo en Santiago. Requisitos: conocimientos en React, TypeScript, manejo de APIs REST, experiencia con Git/GitHub, y ganas de aprender Next.js. Se valora experiencia con Tailwind CSS y conocimientos básicos de bases de datos SQL.";
