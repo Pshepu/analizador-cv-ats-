@@ -48,7 +48,7 @@ La primera versión de este plan asumía CV pegado como texto plano, justo para 
 - El backend NO extrae texto por su cuenta: manda el PDF completo a Gemini como parte `inlineData` (`mimeType: "application/pdf"`, `data: <base64>`) junto al prompt de texto, en el mismo `contents` de `generateContent`. Gemini lee el documento con su layout real (comprensión multimodal de documentos), evitando el problema de parseo.
 - La oferta de trabajo se mantiene como texto plano (se pega o escribe, no es un PDF).
 - Límite de Gemini para este método: 50 MB / 1000 páginas por PDF — muy por encima de cualquier CV real.
-- **Límite real a vigilar**: Vercel limita a ~4.5 MB el body de una función serverless. Un PDF base64 pesa ~33% más que el archivo original, así que un CV de más de ~3 MB puede fallar en producción aunque funcione en local. Validar el tamaño del archivo en el frontend antes de subir (ej. rechazar >4 MB con un mensaje claro) es la mitigación simple para esto.
+- **Límite real a vigilar**: Vercel limita a ~4.5 MB el body de una función serverless. Un PDF base64 pesa ~33% más que el archivo original, así que un CV de más de ~3 MB puede fallar en producción aunque funcione en local (en `next dev` este límite no existe, por eso nunca se detecta probando localmente). Mitigación aplicada: el frontend rechaza archivos >3 MB antes de subir, dejando margen para el overhead de base64 + el texto de la oferta dentro del límite de 4.5 MB.
 
 ## Shape del resultado (lo que debe cumplir el schema Zod de salida)
 - `score`: número 0-100 (compatibilidad CV ↔ oferta)

@@ -115,8 +115,8 @@ const handleCargarDemo = async () => {
           className="w-full rounded-md border border-white/20 bg-white/5 p-2 text-white file:mr-3 file:rounded file:border-0 file:bg-accent file:px-3 file:py-1 file:text-sm file:font-medium file:text-accent-foreground"
           onChange={(e) => {
             const file = e.target.files?.[0] ?? null;
-            if (file && file.size > 4 * 1024 * 1024) {
-              setError("El PDF no puede pesar más de 4 MB.");
+            if (file && file.size > 3 * 1024 * 1024) {
+              setError("El PDF no puede pesar más de 3 MB.");
               return;
             }
             setError(null);
@@ -124,7 +124,7 @@ const handleCargarDemo = async () => {
           }}
         />
         <p className="w-full text-xs text-white/40">
-          Solo archivos PDF, máximo 4 MB.
+          Solo archivos PDF, máximo 3 MB.
         </p>
         {cvFile && (
           <p className="w-full text-sm text-white/60">
